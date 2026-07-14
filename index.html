@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="id" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSTT ISTN Q - KOLEKSI | Edukasi Publikasi Ilmiah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#E53E3E',
+                            purple: '#6B46C1',
+                            gold: '#ECC94B',
+                            dark: '#1A202C',
+                            light: '#F7FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Custom dynamic background colors for specific toggle requested: 
+           Light Mode: Cards are Black. Dark Mode: Cards are White. */
+        .edu-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Light mode card (Black background, white text) */
+        html:not(.dark) .edu-card {
+            background-color: #111827; /* Gray 900 */
+            color: #F9FAFB; /* Gray 50 */
+        }
+        /* Dark mode card (White background, dark text) */
+        html.dark .edu-card {
+            background-color: #FFFFFF;
+            color: #1F2937; /* Gray 800 */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition-colors duration-300">
+
+    <nav class="sticky top-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b-4 border-brand-purple shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-brand-red to-brand-purple flex items-center justify-center text-white font-bold text-xl shadow-lg border-2 border-brand-gold">
+                        IQ
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-xl tracking-tight bg-gradient-to-r from-brand-red via-brand-purple to-indigo-600 bg-clip-text text-transparent">
+                            FSTT ISTN Q-KOLEKSI
+                        </span>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Media Edukasi Publikasi</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-6 font-semibold">
+                    <a href="#hero" class="hover:text-brand-purple transition-colors">Beranda</a>
+                    <a href="#tentang" class="hover:text-brand-purple transition-colors">Tentang</a>
+                    <a href="#daftar" class="hover:text-brand-purple transition-colors">Daftar Jurnal</a>
+                    <a href="#edukasi" class="hover:text-brand-purple transition-colors">Edukasi APC</a>
+                    <a href="#tips" class="hover:text-brand-purple transition-colors">Tips Submit</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button id="theme-toggle" class="p-3 rounded-full bg-yellow-100 dark:bg-gray-800 text-yellow-600 dark:text-yellow-400 hover:scale-115 transition-transform shadow-inner">
+                        <i id="theme-icon" class="fas fa-sun text-lg"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 px-4 py-4 space-y-3">
+            <a href="#hero" class="block font-semibold py-2 border-b border-gray-100 dark:border-gray-850">Beranda</a>
+            <a href="#tentang" class="block font-semibold py-2 border-b border-gray-100 dark:border-gray-850">Tentang</a>
+            <a href="#daftar" class="block font-semibold py-2 border-b border-gray-100 dark:border-gray-850">Daftar Jurnal</a>
+            <a href="#edukasi" class="block font-semibold py-2 border-b border-gray-100 dark:border-gray-850">Edukasi APC</a>
+            <a href="#tips" class="block font-semibold py-2">Tips Submit</a>
+        </div>
+    </nav>
+
+    <header id="hero" class="relative overflow-hidden bg-gradient-to-br from-purple-900 via-brand-purple to-brand-red text-white py-16 lg:py-24 px-4 sm:px-6 lg:px-8 border-b-8 border-brand-gold">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-gold text-gray-900 font-extrabold text-xs tracking-wider uppercase animate-bounce">
+                    <i class="fas fa-rocket"></i> Hasil Karya PKL Siswa SMK Al-Muhtadin
+                </span>
+                
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-none text-white">
+                    FSTT ISTN <span class="text-brand-gold">Q-KOLEKSI</span>
+                </h1>
+                
+                <p class="text-xl sm:text-2xl font-bold text-red-100 leading-relaxed">
+                    “Edukasi Publikasi Ilmiah: Jurnal INTERNASIONAL , Scope, dan APC”
+                </p>
+
+                <div class="p-4 rounded-xl bg-black/30 backdrop-blur-sm border-l-4 border-brand-gold max-w-xl mx-auto lg:mx-0">
+                    <p class="text-sm font-semibold text-gray-200">
+                        <i class="fas fa-laptop-code text-brand-gold mr-2"></i> Dibuat di Laboratorium Komputer FSTT ISTN
+                    </p>
+                    <p class="text-xs text-gray-300 mt-1">
+                        Oleh: <strong>Fakhri Husain</strong> (SMK AL-MUHTADIN) <br>
+                        Pembimbing: <strong>Riadi Marta Dinata</strong>
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                    <a href="#daftar" class="px-8 py-4 bg-brand-gold hover:bg-yellow-500 text-gray-900 font-extrabold rounded-full shadow-lg hover:shadow-yellow-500/20 transform hover:-translate-y-1 transition-all text-center">
+                        <i class="fas fa-search mr-2"></i> Lihat Daftar Jurnal
+                    </a>
+                    <a href="#tentang" class="px-8 py-4 bg-white/20 hover:bg-white/30 text-white font-bold rounded-full border border-white/40 backdrop-blur-sm transition-all text-center">
+                        Pelajari Dulu
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5">
+                <div class="bg-white/10 p-8 rounded-3xl border border-white/20 shadow-2xl backdrop-blur-lg transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+                        <span class="text-xs bg-white/20 px-3 py-1 rounded text-white ml-auto font-mono">index.html</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-brand-gold mb-2">Platform Edukasi Publikasi</h3>
+                    <p class="text-sm text-gray-200 leading-relaxed mb-6">
+                        Membantu mahasiswa, siswa PKL, dan dosen memahami dinamika jurnal Scopus/WoS, estimasi APC (Article Processing Charge), serta ketepatan scope riset.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-black/20 rounded-2xl text-center">
+                            <span class="block text-3xl font-extrabold text-brand-gold">Q1 & Q2</span>
+                            <span class="text-xs text-gray-300">Peringkat Jurnal</span>
+                        </div>
+                        <div class="p-4 bg-black/20 rounded-2xl text-center">
+                            <span class="block text-3xl font-extrabold text-brand-gold">20+</span>
+                            <span class="text-xs text-gray-300">Sampel Jurnal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="tentang" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-xl p-8 lg:p-12 border border-gray-100 dark:border-gray-700">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-brand-purple font-extrabold text-sm uppercase tracking-wider block mb-2">Program Praktek Kerja Lapangan</span>
+                    <h2 class="text-3xl lg:text-4xl font-extrabold mb-6">Tentang Program Website Edukasi</h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                        Website ini dibuat sebagai bagian dari latihan interaktif PKL siswa SMK dalam rekayasa perangkat lunak dan pembuatan portal web edukatif akademik. Dirancang dengan mengutamakan UI/UX yang responsif, ceria, dan sangat mudah digunakan.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex items-start gap-3">
+                            <span class="p-2 bg-purple-100 dark:bg-purple-900/50 rounded-lg text-brand-purple"><i class="fas fa-check-circle"></i></span>
+                            <div>
+                                <h4 class="font-bold">Edukasi Mandiri</h4>
+                                <p class="text-sm text-gray-500">Membantu eksplorasi mandiri jurnal internasional.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="p-2 bg-red-100 dark:bg-red-900/50 rounded-lg text-brand-red"><i class="fas fa-check-circle"></i></span>
+                            <div>
+                                <h4 class="font-bold">Pemetaan Scope</h4>
+                                <p class="text-sm text-gray-500">Melatih keselarasan topik riset dengan fokus jurnal.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-tr from-brand-purple to-indigo-900 text-white p-8 rounded-2xl shadow-lg border-2 border-brand-gold relative">
+                    <h3 class="text-2xl font-bold mb-6 text-brand-gold"><i class="fas fa-bullseye mr-2"></i> 6 Pilar Edukasi Website</h3>
+                    <ul class="space-y-4 text-sm text-purple-100">
+                        <li class="flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-brand-gold text-gray-900 flex items-center justify-center font-bold text-xs">1</span>
+                            Memahami apa itu tingkatan peringkat Quartile (Q1 - Q4).
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-brand-gold text-gray-900 flex items-center justify-center font-bold text-xs">2</span>
+                            Membaca scope jurnal agar tidak langsung ditolak (reject).
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-brand-gold text-gray-900 flex items-center justify-center font-bold text-xs">3</span>
+                            Pentingnya memeriksa dan memvalidasi link resmi jurnal.
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-brand-gold text-gray-900 flex items-center justify-center font-bold text-xs">4</span>
+                            Mengenal konsep APC (Article Processing Charge).
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-brand-gold text-gray-900 flex items-center justify-center font-bold text-xs">5</span>
+                            Melatih verifikasi mandiri APC langsung pada website publisher.
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-brand-gold text-gray-900 flex items-center justify-center font-bold text-xs">6</span>
+                            Memilih jurnal yang tepat sesuai bidang riset yang dituju.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="daftar" class="py-16 bg-gray-100 dark:bg-gray-850 px-4 sm:px-6 lg:px-8 border-y-4 border-dashed border-brand-purple/30">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="px-4 py-1.5 rounded-full bg-brand-red text-white font-extrabold text-xs uppercase tracking-widest">Database Interaktif</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-3">Eksplorasi Jurnal Q1 & Q2 Pilihan</h2>
+                <p class="text-gray-600 dark:text-gray-400 mt-2">
+                    Gunakan pencarian cerdas dan filter scope untuk memetakan jurnal tujuan ilmiah Anda.
+                </p>
+                <p class="text-xs text-red-500 font-bold mt-1 italic">
+                    *Catatan Desain: Kartu berwarna HITAM pada mode terang, dan berwarna PUTIH pada mode gelap!
+                </p>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md mb-8 border border-gray-200 dark:border-gray-700">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" id="search-input" placeholder="Cari nama jurnal atau topik..." class="pl-10 w-full p-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-750 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-purple">
+                    </div>
+
+                    <div>
+                        <select id="scope-filter" class="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-750 text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-purple">
+                            <option value="all">Semua Kategori Scope</option>
+                            <option value="grafika">Grafika Komputer & Visualisasi</option>
+                            <option value="ai">Kecerdasan Buatan (AI) & Pengolahan Citra</option>
+                            <option value="medis">Medis & Bio-Informatika</option>
+                            <option value="sipil">Teknik Sipil & Manufaktur</option>
+                            <option value="teori">Teori & Algoritma</option>
+                        </select>
+                    </div>
+
+                    <button id="btn-reset" class="w-full p-3 bg-brand-red text-white font-bold rounded-xl hover:bg-red-600 transition-colors flex items-center justify-center gap-2 shadow-sm">
+                        <i class="fas fa-undo"></i> Reset Pencarian
+                    </button>
+                </div>
+                <div class="mt-4 text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2">
+                    <i class="fas fa-info-circle text-brand-purple"></i>
+                    <span>Ditemukan <strong id="count-display" class="text-brand-purple">20</strong> Jurnal yang cocok.</span>
+                </div>
+            </div>
+
+            <div id="journal-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                </div>
+
+        </div>
+    </section>
+
+    <section id="edukasi" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="px-4 py-1.5 rounded-full bg-brand-purple text-white font-extrabold text-xs uppercase">Edukasi Akademik</span>
+            <h2 class="text-3xl font-extrabold mt-3">Mengenal APC (Article Processing Charge)</h2>
+            <p class="text-gray-600 dark:text-gray-400 mt-2">Pahami pembiayaan publikasi ilmiah agar terhindar dari kesalahpahaman.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md border-t-4 border-green-500">
+                <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xl mb-4"><i class="fas fa-gift"></i></div>
+                <h3 class="font-bold text-lg mb-2">Gratis / Rp0</h3>
+                <p class="text-xs text-gray-500 leading-relaxed">Biasanya disubsidi penuh oleh lembaga donor, universitas ternama, atau asosiasi profesional nasional.</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md border-t-4 border-brand-red">
+                <div class="w-12 h-12 bg-red-100 text-brand-red rounded-full flex items-center justify-center text-xl mb-4"><i class="fas fa-dollar-sign"></i></div>
+                <h3 class="font-bold text-lg mb-2">Berbayar</h3>
+                <p class="text-xs text-gray-500 leading-relaxed">Biaya bervariasi bergantung pada skema Gold Open Access untuk membiayai operasional hosting data jurnal.</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md border-t-4 border-brand-gold">
+                <div class="w-12 h-12 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center text-xl mb-4"><i class="fas fa-percentage"></i></div>
+                <h3 class="font-bold text-lg mb-2">Skema Waiver</h3>
+                <p class="text-xs text-gray-500 leading-relaxed">Keringanan biaya atau potongan diskon untuk negara berkembang atau peneliti dengan keterbatasan dana.</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md border-t-4 border-gray-400">
+                <div class="w-12 h-12 bg-gray-150 text-gray-600 rounded-full flex items-center justify-center text-xl mb-4"><i class="fas fa-eye-slash"></i></div>
+                <h3 class="font-bold text-lg mb-2">Tidak Dicantumkan</h3>
+                <p class="text-xs text-gray-500 leading-relaxed">Penulis wajib mencari melalui panduan penulis (Author Guidelines) atau berkorespondensi langsung via e-mail.</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md border-t-4 border-brand-purple">
+                <div class="w-12 h-12 bg-purple-100 text-brand-purple rounded-full flex items-center justify-center text-xl mb-4"><i class="fas fa-envelope-open-text"></i></div>
+                <h3 class="font-bold text-lg mb-2">Korespondensi</h3>
+                <p class="text-xs text-gray-500 leading-relaxed">Komunikasi intensif dengan Editor di awal pengiriman artikel untuk memperjelas skema pembiayaan.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tips" class="py-16 bg-gradient-to-tr from-brand-purple via-indigo-900 to-black text-white px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-extrabold text-brand-gold">6 Tips Utama Persiapan Submit Artikel</h2>
+                <p class="text-sm text-purple-200 mt-2">Daftar ceklist mendasar sebelum mengirimkan artikel ilmiah berharga Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="p-6 bg-white/10 rounded-2xl border border-white/20 hover:bg-white/15 transition-all">
+                    <span class="text-brand-gold font-extrabold text-2xl">01</span>
+                    <h3 class="font-bold text-lg text-white mt-2 mb-2">Kecocokan Scope</h3>
+                    <p class="text-sm text-gray-300">Selalu pastikan riset Anda sesuai dengan scope jurnal. Jurnal grafika komputer murni akan langsung menolak artikel tentang kesehatan tanpa visualisasi grafis.</p>
+                </div>
+                <div class="p-6 bg-white/10 rounded-2xl border border-white/20 hover:bg-white/15 transition-all">
+                    <span class="text-brand-gold font-extrabold text-2xl">02</span>
+                    <h3 class="font-bold text-lg text-white mt-2 mb-2">Gunakan Template Resmi</h3>
+                    <p class="text-sm text-gray-300">Format penulisan, jenis huruf, gaya referensi (IEEE/APA/Harvard) harus disesuaikan persis dengan template yang disediakan oleh website resmi jurnal.</p>
+                </div>
+                <div class="p-6 bg-white/10 rounded-2xl border border-white/20 hover:bg-white/15 transition-all">
+                    <span class="text-brand-gold font-extrabold text-2xl">03</span>
+                    <h3 class="font-bold text-lg text-white mt-2 mb-2">Cek Frekuensi Terbit</h3>
+                    <p class="text-sm text-gray-300">Perhatikan seberapa sering jurnal menerbitkan volume (bulanan, triwulanan, atau tahunan). Ini memengaruhi lama waktu antrean publikasi.</p>
+                </div>
+                <div class="p-6 bg-white/10 rounded-2xl border border-white/20 hover:bg-white/15 transition-all">
+                    <span class="text-brand-gold font-extrabold text-2xl">04</span>
+                    <h3 class="font-bold text-lg text-white mt-2 mb-2">Verifikasi Biaya Mandiri</h3>
+                    <p class="text-sm text-gray-300">Jangan berasumsi biaya flat. Selalu klik menu "Article Processing Charge" langsung di laman web resmi karena biaya dapat berubah secara periodik.</p>
+                </div>
+                <div class="p-6 bg-white/10 rounded-2xl border border-white/20 hover:bg-white/15 transition-all">
+                    <span class="text-brand-gold font-extrabold text-2xl">05</span>
+                    <h3 class="font-bold text-lg text-white mt-2 mb-2">Waspada Jurnal Predator</h3>
+                    <p class="text-sm text-gray-300">Gunakan referensi pemetaan Beall's List atau verifikasi reputasi penerbit (IEEE, ACM, Springer, Wiley, Elsevier) untuk menghindari publikasi abal-abal.</p>
+                </div>
+                <div class="p-6 bg-white/10 rounded-2xl border border-white/20 hover:bg-white/15 transition-all">
+                    <span class="text-brand-gold font-extrabold text-2xl">06</span>
+                    <h3 class="font-bold text-lg text-white mt-2 mb-2">Hindari Double Submission</h3>
+                    <p class="text-sm text-gray-300">Mengirimkan satu naskah artikel yang sama secara bersamaan ke dua jurnal berbeda sangat melanggar etika berat publikasi akademik.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="p-6 sm:p-8 rounded-3xl bg-red-100 dark:bg-red-950/40 border-2 border-red-500 text-red-950 dark:text-red-200">
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+                <div class="text-4xl text-brand-red"><i class="fas fa-exclamation-triangle"></i></div>
+                <div>
+                    <h3 class="font-bold text-xl mb-2">Peringatan Akademik Penting!</h3>
+                    <p class="text-sm leading-relaxed">
+                        Informasi APC, scope, dan status akreditasi dapat berubah sewaktu-waktu. Website ini hanya media edukasi hasil pembelajaran program PKL. Penulis wajib memverifikasi ulang seluruh data melalui laman resmi jurnal dan portal SJR/Scopus sebelum melakukan submit naskah artikel ilmiah.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white pt-12 pb-6 border-t-8 border-brand-purple">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            <div>
+                <h4 class="font-bold text-lg text-brand-gold mb-3">Tentang FSTT ISTN</h4>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                    Fakultas Sains dan Teknologi Terapan (FSTT) Institut Sains dan Teknologi Nasional (ISTN). Berkontribusi aktif dalam riset, inovasi, dan edukasi sains komputasional terapan.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg text-brand-gold mb-3">Pranala Pintas</h4>
+                <div class="grid grid-cols-2 gap-2 text-sm text-gray-400">
+                    <a href="#hero" class="hover:text-white">Beranda</a>
+                    <a href="#tentang" class="hover:text-white">Tentang PKL</a>
+                    <a href="#daftar" class="hover:text-white">Daftar Jurnal</a>
+                    <a href="#edukasi" class="hover:text-white">Edu APC</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg text-brand-gold mb-3">Developer & Mentor</h4>
+                <p class="text-sm text-gray-400">
+                    Karya ini dirancang oleh: <br>
+                    <strong>Fakhri Husain</strong> (SMK Al-Muhtadin)<br>
+                    Dibawah bimbingan: <br>
+                    <strong>Riadi Marta Dinata</strong> (Labkom FSTT ISTN)
+                </p>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-6 text-center text-xs text-gray-500 px-4">
+            <p>© 2026 FSTT ISTN SCIENCE — Karya PKL Fakhri Husain di Labkom FSTT ISTN. Bimbingan: Riadi Marta Dinata.</p>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="hidden fixed bottom-8 right-8 z-50 p-4 bg-brand-purple hover:bg-brand-red text-white font-bold rounded-full shadow-lg transition-all focus:outline-none transform hover:scale-110">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 20 Journals Database
+        const journals = [
+            {
+                id: 1,
+                name: "ACM Transactions on Graphics",
+                web: "https://dl.acm.org/journal/tog",
+                accreditation: "Q1 (Scopus) / SCIE (Web of Science)",
+                country: "Amerika Serikat (Publisher: ACM)",
+                frequency: "Bimonthly (6 kali setahun) + Edisi Khusus SIGGRAPH",
+                apc: "$1,800 (Sekitar Rp29.160.000)",
+                apcNotes: "Gratis untuk skema Regular.",
+                scope: "Grafika komputer (computer graphics), pemodelan 3D, animasi, rendering, interaksi manusia-komputer berbasis grafis, image synthesis, dan CAD/CAM terkait grafis.",
+                tag: "grafika",
+                suitability: "Riset rendering real-time, visualisasi 3D mendalam, simulasi fisik animasi.",
+                caution: "Seleksi sangat ketat dengan standar kontribusi matematika & komputasi yang tinggi."
+            },
+            {
+                id: 2,
+                name: "Visual Intelligence",
+                web: "https://link.springer.com/journal/44267",
+                accreditation: "Terindeks Scopus & ESCI/WoS (Jurnal baru yang berkembang pesat)",
+                country: "Tiongkok / Jerman (Publisher: Springer / CSIG)",
+                frequency: "Berkelanjutan (Continuous)",
+                apc: "GRATIS / Rp0",
+                apcNotes: "Biaya APC saat ini sepenuhnya disubsidi oleh China Society of Image and Graphics.",
+                scope: "Integrasi pengolahan informasi visual dengan kecerdasan buatan (AI-powered vision), persepsi visual, pengenalan objek, interpretasi citra/grafis, dan pemahaman konten video.",
+                tag: "ai",
+                suitability: "Deteksi objek berbantuan kecerdasan buatan, visual deep learning, AI-powered computer vision.",
+                caution: "Verifikasi status indeksasi secara berkala karena ini adalah jurnal yang tumbuh pesat."
+            },
+            {
+                id: 3,
+                name: "Medical Image Analysis",
+                web: "https://www.sciencedirect.com/journal/medical-image-analysis",
+                accreditation: "Q1 (Scopus) / SCIE (Web of Science)",
+                country: "Belanda / Inggris (Publisher: Elsevier)",
+                frequency: "Bimonthly (6 kali setahun)",
+                apc: "$3,900 (Sekitar Rp63.180.000)",
+                apcNotes: "Gratis untuk skema Regular.",
+                scope: "Pemrosesan dan analisis citra medis/biologis (MRI, CT, ultrasound, fMRI), ekstraksi fitur medis, segmentasi citra anatomi, registrasi citra, serta intervensi medis berbantuan komputer.",
+                tag: "medis",
+                suitability: "Segmentasi tumor otomatis dengan AI, visualisasi fMRI, pengolahan rekonstruksi pencitraan organ tubuh.",
+                caution: "Membutuhkan korelasi klinis yang jelas, tidak hanya menyajikan teknik matematika mentah."
+            },
+            {
+                id: 4,
+                name: "IEEE Transactions on Image Processing",
+                web: "https://signalprocessingsociety.org/",
+                accreditation: "Q1 (Scopus) / SCIE (Web of Science)",
+                country: "Amerika Serikat (Publisher: IEEE)",
+                frequency: "Bulanan (Monthly)",
+                apc: "$2,495 (Sekitar Rp40.419.000)",
+                apcNotes: "Gratis jika memilih regular maks 10 halaman.",
+                scope: "Teori, algoritma, dan arsitektur pengolahan citra (image processing), video, dan sinyal multidimensi. Meliputi restorasi, enkoding, enhancement, pengenalan pola visual, dan remote sensing.",
+                tag: "ai",
+                suitability: "Algoritma restorasi citra buram, reduksi noise berbasis wavelet, kompresi video tingkat lanjut.",
+                caution: "Ada denda biaya halaman tambahan (overlength page charges) jika naskah melebihi 10 halaman."
+            },
+            {
+                id: 5,
+                name: "Computational Visual Media",
+                web: "https://www.cg.cs.tsinghua.edu.cn/cvmj/",
+                accreditation: "Q1 (Scopus) / SCIE (Web of Science)",
+                country: "Tiongkok (Publisher: Tsinghua University Press / Springer)",
+                frequency: "Triwulanan (Quarterly)",
+                apc: "GRATIS / Rp0",
+                apcNotes: "Biaya publikasi Open Access disubsidi penuh oleh universitas.",
+                scope: "Media visual berbasis komputasi, termasuk animasi komputer, grafika, pemrosesan video, geometri komputasional, rendering, visualisasi data, dan virtual reality.",
+                tag: "grafika",
+                suitability: "Geometri visual, game design, visual media synthesis, augmentasi realitas.",
+                caution: "Persaingan ketat meskipun disubsidi penuh, selalu periksa template spesifik Tsinghua."
+            },
+            {
+                id: 6,
+                name: "Meta-Radiology",
+                web: "https://www.keaipublishing.com/en/journals/meta-radiology/",
+                accreditation: "Terindeks Scopus / DOAJ",
+                country: "Tiongkok / Belanda (Publisher: KeAi / Elsevier)",
+                frequency: "Triwulanan (Quarterly)",
+                apc: "GRATIS / Rp0 (Masa promosi)",
+                apcNotes: "Selama masa promosi jurnal baru umumnya GRATIS / Rp0 (ditanggung asosiasi).",
+                scope: "Aplikasi AI, machine learning, dan big data dalam radiologi; interdisipliner radiologi dengan pencitraan medis, kedokteran nuklir, dan smart healthcare.",
+                tag: "medis",
+                suitability: "Prediksi diagnosis penyakit paru lewat foto rontgen berbasis algoritma deep learning.",
+                caution: "Status gratis ini bisa berubah setelah masa promosi/akreditasi naik kelas berakhir."
+            },
+            {
+                id: 7,
+                name: "Computer-Aided Civil and Infrastructure Engineering",
+                web: "https://onlinelibrary.wiley.com/",
+                accreditation: "Q1 (Scopus) / SCIE (Web of Science) - Reputasi Sangat Tinggi",
+                country: "Amerika Serikat / Jerman (Publisher: Wiley)",
+                frequency: "9-12 kali setahun",
+                apc: "$4,020 (Sekitar Rp65.124.000)",
+                apcNotes: "Gratis untuk skema Regular.",
+                scope: "Komputasi tingkat lanjut dalam teknik sipil dan infrastruktur. Fokus pada AI, bridge engineering, sistem transportasi, struktur, smart cities, dan pemeliharaan infrastruktur berbasis komputer.",
+                tag: "sipil",
+                suitability: "Sistem transportasi cerdas menggunakan computer vision, pemeliharaan jembatan otomatis dengan sensor AI.",
+                caution: "Jurnal berprestise sangat tinggi dengan tingkat penerimaan yang amat selektif."
+            },
+            {
+                id: 8,
+                name: "Developments in the Built Environment",
+                web: "https://www.sciencedirect.com/journal/developments-in-the-built-environment",
+                accreditation: "Q1 (Scopus) / SCIE (Web of Science)",
+                country: "Belanda (Publisher: Elsevier)",
+                frequency: "Berkelanjutan / Gold Open Access",
+                apc: "$2,180 (Sekitar Rp35.316.000)",
+                apcNotes: "Jurnal ini Fully Open Access (wajib bayar).",
+                scope: "Inovasi teknik sipil dan lingkungan binaan; material bangunan berkelanjutan, efisiensi energi gedung, konstruksi digital, BIM (Building Information Modeling), dan arsitektur hijau.",
+                tag: "sipil",
+                suitability: "Simulasi efisiensi energi bangunan hijau, implementasi BIM pada proyek apartemen vertikal.",
+                caution: "Ini adalah jurnal Fully Open Access, tidak ada opsi jalur publikasi gratis."
+            },
+            {
+                id: 9,
+                name: "Virtual and Physical Prototyping",
+                web: "https://www.tandfonline.com/journals/nvpp20",
+                accreditation: "Q1 (Scopus) / SCIE (Web of Science)",
+                country: "Inggris (Publisher: Taylor & Francis)",
+                frequency: "Berkelanjutan (Fully Open Access)",
+                apc: "$3,105 (Sekitar Rp50.301.000)",
+                apcNotes: "Wajib bayar.",
+                scope: "Additive manufacturing (Cetak 3D), rapid prototyping, desain manufaktur digital, CAD/CAM canggih, bio-prototyping, dan integrasi material pintar dalam pembuatan fisik/virtual.",
+                tag: "sipil",
+                suitability: "Riset pemodelan cetak 3D berbasis material komposit cerdas, prototipe virtual prostetik.",
+                caution: "Pastikan ketersediaan pendanaan institusi sebelum melakukan submit karena biaya APC yang cukup tinggi."
+            },
+            {
+                id: 10,
+                name: "Journal of Cheminformatics",
+                web: "https://link.springer.com/journal/13321",
+                accreditation: "Q1 (Scopus) / SCIE (Web of Science)",
+                country: "Inggris / Jerman (Publisher: Springer Nature)",
+                frequency: "Berkelanjutan (Fully Open Access)",
+                apc: "$2,890 (Sekitar Rp46.818.000)",
+                apcNotes: "Wajib bayar.",
+                scope: "Kimia komputasional (cheminformatics), pemodelan molekul berbasis komputer, penambangan data kimia (chemical data mining), desain obat berbasis komputer (computer-aided drug design).",
+                tag: "medis",
+                suitability: "Penemuan kandidat obat antivirus baru menggunakan algoritma penambangan data kimia.",
+                caution: "Fokus riset wajib menonjolkan integrasi teknik komputasi informasi di ranah kimia murni."
+            },
+            {
+                id: 11,
+                name: "Computerized Medical Imaging and Graphics",
+                web: "https://www.sciencedirect.com/journal/computerized-medical-imaging-and-graphics",
+                accreditation: "Q1 (Scopus) / SCIE (Web of Science)",
+                country: "Belanda (Publisher: Elsevier)",
+                frequency: "8 kali setahun",
+                apc: "$3,260 (Sekitar Rp52.812.000)",
+                apcNotes: "Gratis untuk skema Regular.",
+                scope: "Pengembangan visualisasi data medis, rekonstruksi citra digital 3D/4D, radiomik (radiomics), grafik medis interaktif, dan penerapan visual komputer pada data klinis pasien.",
+                tag: "medis",
+                suitability: "Sistem rekonstruksi organ dalam pasien secara 3D dari hasil potongan CT Scan.",
+                caution: "Uji klinis dan validasi keandalan citra medis adalah parameter peninjauan utama."
+            },
+            {
+                id: 12,
+                name: "Visual Computing for Industry, Biomedicine, and Art",
+                web: "https://link.springer.com/journal/42492",
+                accreditation: "Q1 (Scopus) / SCIE (Web of Science)",
+                country: "Tiongkok / Jerman (Publisher: Springer / State Key Lab of CAD&CG)",
+                frequency: "Berkelanjutan",
+                apc: "GRATIS / Rp0",
+                apcNotes: "Saat ini didanai penuh oleh institusi penyelenggara.",
+                scope: "Komputasi visual lintas disiplin: visualisasi industri (manufaktur, CAD), biomedis (pencitraan medis), hingga seni digital (restorasi budaya digital, seni berbasis AI).",
+                tag: "grafika",
+                suitability: "Rekonstruksi museum cagar budaya berbasis 3D Virtual Reality, implementasi AI di seni lukis digital.",
+                caution: "Scope interdisipliner sangat luas namun tetap wajib berbasis komputasi grafis dasar."
+            },
+            {
+                id: 13,
+                name: "Journal of Computational Design and Engineering",
+                web: "https://academic.oup.com/jcde",
+                accreditation: "Q1 (Scopus) / SCIE (Web of Science)",
+                country: "Inggris (Publisher: Oxford University Press)",
+                frequency: "Bimonthly (6 kali setahun)",
+                apc: "$2,100 (Sekitar Rp34.020.000)",
+                apcNotes: "Jurnal ini Fully Open Access.",
+                scope: "Desain dan rekayasa berbantuan komputer (CAD/CAM/CAE), pemodelan geometris, optimasi desain struktural, rekayasa produk digital, dan siklus hidup produk (product lifecycle).",
+                tag: "teori",
+                suitability: "Riset optimalisasi dimensi kekuatan bodi mobil listrik dengan rekayasa komputer CAE.",
+                caution: "Pastikan kontribusi matematis pada algoritma desain atau rekayasa struktural kuat."
+            },
+            {
+                id: 14,
+                name: "Structural and Multidisciplinary Optimization",
+                web: "https://link.springer.com/journal/158",
+                accreditation: "Q1 (Scopus) / SCIE (Web of Science)",
+                country: "Jerman (Publisher: Springer)",
+                frequency: "Bulanan (Monthly)",
+                apc: "$3,290 (Sekitar Rp53.298.000)",
+                apcNotes: "Gratis untuk skema Regular.",
+                scope: "Optimasi struktur mekanik, sipil, dirgantara; optimasi topologi, metode numerik, desain berbasis algoritma komputer, dan optimasi multidisiplin (MDO).",
+                tag: "sipil",
+                suitability: "Optimasi bentuk sayap pesawat menggunakan pemodelan numerik algoritma genetika.",
+                caution: "Lebih disukai artikel yang mengandung analisis optimasi dengan variasi parameter multidisiplin."
+            },
+            {
+                id: 15,
+                name: "Virtual Reality",
+                web: "https://link.springer.com/journal/10055",
+                accreditation: "Q1 (Scopus) / SCIE (Web of Science)",
+                country: "Inggris / Jerman (Publisher: Springer)",
+                frequency: "5-6 kali setahun",
+                apc: "$3,190 (Sekitar Rp51.678.000)",
+                apcNotes: "Gratis untuk skema Regular.",
+                scope: "Teknologi VR (Virtual Reality), AR (Augmented Reality), MR (Mixed Reality). Fokus pada sistem tracking, interaksi pengguna, simulasi dunia virtual, dan psikologi presensi digital.",
+                tag: "grafika",
+                suitability: "Simulasi operasi bedah virtual presisi tinggi menggunakan integrasi sensor haptik.",
+                caution: "Evaluasi eksperimental keterlibatan pengguna (user study) wajib disajikan dengan data kuat."
+            },
+            {
+                id: 16,
+                name: "IEEE Transactions on Visualization and Computer Graphics",
+                web: "https://www.computer.org/csdl/journal/tg",
+                accreditation: "Q1 (Scopus) / SCIE (Web of Science)",
+                country: "Amerika Serikat (Publisher: IEEE Computer Society)",
+                frequency: "Bulanan (Monthly)",
+                apc: "$2,495 (Sekitar Rp40.419.000)",
+                apcNotes: "Gratis untuk skema Regular.",
+                scope: "Visualisasi ilmiah (scientific visualization), visualisasi informasi, analisis visual, teknik grafika komputer interaktif, serta implementasi VR/AR pada visualisasi data masif.",
+                tag: "grafika",
+                suitability: "Desain dashboard visualisasi interaktif data sebaran virus global secara real-time.",
+                caution: "Kombinasi antara kematangan visualisasi dan pengujian efektivitas algoritma sangat dinilai tinggi."
+            },
+            {
+                id: 17,
+                name: "Computer Graphics Forum",
+                web: "https://onlinelibrary.wiley.com/journal/1467865",
+                accreditation: "Q1 (Scopus) / SCIE (Web of Science)",
+                country: "Inggris (Publisher: Wiley / Eurographics)",
+                frequency: "8 kali setahun (termasuk prosiding Eurographics)",
+                apc: "$3,650 (Sekitar Rp59.130.000)",
+                apcNotes: "Gratis untuk skema Regular.",
+                scope: "Riset grafika komputer terdepan: rendering real-time, pemodelan geometri, animasi fisik, teknik pencahayaan (global illumination), serta visualisasi interaktif.",
+                tag: "grafika",
+                suitability: "Teknik rendering bayangan cermin dinamis real-time dengan konsumsi daya rendah.",
+                caution: "Ulasan teori matematika pendukung algoritma grafis harus sangat mendalam."
+            },
+            {
+                id: 18,
+                name: "Random Structures and Algorithms",
+                web: "https://onlinelibrary.wiley.com/journal/10982418",
+                accreditation: "Q1/Q2 (Scopus) / SCIE (Web of Science)",
+                country: "Amerika Serikat (Publisher: Wiley)",
+                frequency: "8 kali setahun",
+                apc: "$3,250 (Sekitar Rp52.650.000)",
+                apcNotes: "Gratis untuk skema Regular.",
+                scope: "Matematika diskrit dan ilmu komputer teoretis; algoritma acak (randomized algorithms), struktur diskrit acak (graf acak), teori probabilitas dalam komputasi, dan analisis kompleksitas.",
+                tag: "teori",
+                suitability: "Analisis matematis efisiensi rute pengiriman data pada jaringan sensor nirkabel acak.",
+                caution: "Fokus utama pada pembuktian teoretis matematika murni dalam komputasi, bukan aplikasi praktis."
+            },
+            {
+                id: 19,
+                name: "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (TCAD)",
+                web: "https://ieeexplore.ieee.org/",
+                accreditation: "Q1 (Scopus) / SCIE (Web of Science)",
+                country: "Amerika Serikat (Publisher: IEEE)",
+                frequency: "Bulanan (Monthly)",
+                apc: "$2,495 (Sekitar Rp40.419.000)",
+                apcNotes: "Gratis untuk skema Regular.",
+                scope: "Desain berbantuan komputer (CAD) khusus untuk sirkuit terintegrasi (IC) dan sistem mikroelektronika. Meliputi sintesis logis, pengujian sirkuit, tata letak fisik (physical layout), dan simulasi arsitektur chip.",
+                tag: "teori",
+                suitability: "Algoritma tata letak penempatan gerbang transistor otomatis pada mikroprosesor modern.",
+                caution: "Riset harus memiliki kontribusi nyata di tingkat rekayasa sirkuit dan perangkat keras terintegrasi."
+            },
+            {
+                id: 20,
+                name: "CAD Computer-Aided Design",
+                web: "https://www.sciencedirect.com/journal/computer-aided-design",
+                accreditation: "Q1 (Scopus) / SCIE (Web of Science)",
+                country: "Inggris / Belanda (Publisher: Elsevier)",
+                frequency: "Bulanan (Monthly)",
+                apc: "$3,430 (Sekitar Rp55.566.000)",
+                apcNotes: "Gratis untuk skema Regular.",
+                scope: "Teori dan aplikasi pemodelan geometris, teknik CAD matematika, perumusan bentuk digital (solid modeling), optimasi desain produk, serta integrasi CAD dengan manufaktur (CAM/CIM).",
+                tag: "teori",
+                suitability: "Sistem pemodelan otomatisasi pembuatan cetakan bodi mobil presisi tinggi.",
+                caution: "Membutuhkan pemahaman mendalam tentang matematika bentuk, kurva, dan solid modeling."
+            }
+        ];
+
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlElement = document.documentElement;
+
+        // Load theme from local storage
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+            themeIcon.className = 'fas fa-moon text-lg text-blue-400';
+        } else {
+            htmlElement.classList.remove('dark');
+            themeIcon.className = 'fas fa-sun text-lg text-yellow-500';
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                themeIcon.className = 'fas fa-sun text-lg text-yellow-500';
+            } else {
+                htmlElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.className = 'fas fa-moon text-lg text-blue-400';
+            }
+            renderJournals(); // Re-render to apply proper theme background color logic
+        });
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Search & Filter Logic Elements
+        const searchInput = document.getElementById('search-input');
+        const scopeFilter = document.getElementById('scope-filter');
+        const btnReset = document.getElementById('btn-reset');
+        const countDisplay = document.getElementById('count-display');
+        const journalGrid = document.getElementById('journal-grid');
+
+        // Main Render Function
+        function renderJournals() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const selectedFilter = scopeFilter.value;
+
+            const filteredJournals = journals.filter(item => {
+                const matchesSearch = item.name.toLowerCase().includes(searchTerm) || 
+                                      item.scope.toLowerCase().includes(searchTerm) || 
+                                      item.suitability.toLowerCase().includes(searchTerm);
+                const matchesFilter = selectedFilter === 'all' || item.tag === selectedFilter;
+                return matchesSearch && matchesFilter;
+            });
+
+            countDisplay.innerText = filteredJournals.length;
+
+            if (filteredJournals.length === 0) {
+                journalGrid.innerHTML = `
+                    <div class="col-span-full py-12 text-center">
+                        <i class="fas fa-folder-open text-5xl text-gray-400 mb-4 block"></i>
+                        <h3 class="text-xl font-bold text-gray-500">Tidak ada jurnal yang cocok</h3>
+                        <p class="text-sm text-gray-400 mt-1">Coba gunakan kata kunci pencarian yang lain.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            journalGrid.innerHTML = filteredJournals.map(item => {
+                return `
+                    <div class="edu-card rounded-2xl p-6 flex flex-col justify-between border border-purple-500/20 transform hover:-translate-y-2 transition-all duration-300">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 bg-brand-purple text-white text-xs font-bold rounded-full uppercase">
+                                    ${item.tag}
+                                </span>
+                                <span class="px-3 py-1 bg-brand-gold text-gray-900 text-xs font-bold rounded-full">
+                                    Q1 & Q2
+                                </span>
+                            </div>
+
+                            <h3 class="text-xl font-extrabold mb-2 hover:text-brand-gold transition-colors">
+                                ${item.name}
+                            </h3>
+                            <p class="text-xs text-gray-400 dark:text-gray-400 mb-4">
+                                <i class="fas fa-globe-americas mr-1"></i> ${item.country}
+                            </p>
+
+                            <div class="space-y-3 text-sm">
+                                <div>
+                                    <span class="block font-bold text-brand-red text-xs uppercase tracking-wider">Scope Utama:</span>
+                                    <p class="opacity-80 text-xs mt-1 leading-relaxed line-clamp-3 hover:line-clamp-none transition-all duration-300 cursor-pointer" title="Klik untuk membaca penuh">
+                                        ${item.scope}
+                                    </p>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2 py-2 border-y border-gray-700/20 my-2">
+                                    <div>
+                                        <span class="block text-xs font-bold uppercase opacity-60">Penerbitan:</span>
+                                        <span class="text-xs font-semibold">${item.frequency}</span>
+                                    </div>
+                                    <div>
+                                        <span class="block text-xs font-bold uppercase opacity-60">Akreditasi:</span>
+                                        <span class="text-xs font-semibold text-brand-gold">${item.accreditation.split(' ')[0]}</span>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 bg-brand-purple/10 rounded-xl border border-brand-purple/20">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="text-xs font-bold text-brand-red uppercase">Informasi APC:</span>
+                                        <span class="text-[10px] bg-red-500 text-white px-2 py-0.5 rounded font-mono">${item.apc.includes('GRATIS') ? 'GRATIS' : 'BERBAYAR'}</span>
+                                    </div>
+                                    <p class="font-bold text-sm text-brand-gold">${item.apc}</p>
+                                    <p class="text-[11px] opacity-75 mt-1 leading-snug">
+                                        <i class="fas fa-info-circle text-brand-red mr-1"></i> ${item.apcNotes}
+                                    </p>
+                                </div>
+
+                                <div class="mt-3">
+                                    <span class="block text-xs font-bold uppercase text-green-500">Sangat Cocok Untuk:</span>
+                                    <p class="text-xs opacity-90 italic">"${item.suitability}"</p>
+                                </div>
+
+                                <div class="mt-3 p-2 bg-red-500/10 rounded border-l-2 border-brand-red">
+                                    <span class="block text-[10px] font-bold uppercase text-brand-red">Catatan Khusus:</span>
+                                    <p class="text-[11px] opacity-80 leading-normal">${item.caution}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-gray-700/10 space-y-2">
+                            <div class="flex justify-between text-[11px] opacity-60 mb-2 font-mono">
+                                <span>Terakhir perlu diverifikasi:</span>
+                                <span class="font-bold text-brand-red">Periksa kembali sebelum submit.</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="${item.web}" target="_blank" class="px-3 py-2 bg-brand-purple hover:bg-brand-red text-white text-xs font-bold rounded-xl text-center shadow-md transition-colors flex items-center justify-center gap-1">
+                                    <i class="fas fa-external-link-alt text-[10px]"></i> Kunjungi Jurnal
+                                </a>
+                                <a href="https://www.scimagojr.com/journalrank.php?area=1700&type=j&category=1704" target="_blank" class="px-3 py-2 bg-brand-gold hover:bg-yellow-500 text-gray-900 text-xs font-bold rounded-xl text-center shadow-md transition-colors flex items-center justify-center gap-1">
+                                    <i class="fas fa-search-plus text-[10px]"></i> Portal SCImago
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Live Search & Filter Events
+        searchInput.addEventListener('input', renderJournals);
+        scopeFilter.addEventListener('change', renderJournals);
+
+        // Reset Button Action
+        btnReset.addEventListener('click', () => {
+            searchInput.value = '';
+            scopeFilter.value = 'all';
+            renderJournals();
+        });
+
+        // Back to Top Button Logic
+        const backToTopBtn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTopBtn.classList.remove('hidden');
+            } else {
+                backToTopBtn.classList.add('hidden');
+            }
+        });
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Initialize On Load
+        renderJournals();
+    </script>
+</body>
+</html>
