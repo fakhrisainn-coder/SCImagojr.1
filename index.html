@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSTT ISTN Q - KOLEKSI</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #E63946;
+            --primary-purple: #6C5CE7;
+            --primary-white: #FFFFFF;
+            --accent-gold: #FFD700;
+            --accent-blue: #0984E3;
+            --bg-light: #FFF9F9;
+            --card-light: #1E272E; /* Hitam di mode terang sesuai instruksi khusus */
+            --text-on-card-light: #FFFFFF;
+            --text-dark: #2D3436;
+            --text-muted: #636E72;
+            
+            /* Dark Mode Variables Toggle */
+            --bg-body: var(--bg-light);
+            --text-body: var(--text-dark);
+            --card-bg: var(--card-light);
+            --card-text: var(--text-on-card-light);
+            --transition-speed: 0.3s;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0F0F1A;
+            --text-body: #F5F6FA;
+            --card-bg: #FFFFFF; /* Putih di mode gelap sesuai instruksi khusus */
+            --card-text: #2D3436;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-body);
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-red), var(--primary-purple));
+            color: white;
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            display: block;
+        }
+
+        .nav-container {
+            display: table;
+            width: 100%;
+        }
+
+        .nav-logo {
+            display: table-cell;
+            vertical-align: middle;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: table-cell;
+            text-align: right;
+            vertical-align: middle;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .theme-toggle {
+            background: var(--accent-gold);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 700;
+            margin-left: 20px;
+            color: var(--text-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(108, 92, 231, 0.9), rgba(230, 57, 70, 0.95)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3') center/cover;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            border-bottom: 8px solid var(--accent-gold);
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 48px;
+            letter-spacing: 1px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero h2 {
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+
+        .hero-badge {
+            background: var(--primary-white);
+            color: var(--primary-red);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .hero-meta {
+            margin-top: 20px;
+            font-size: 15px;
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .hero-btn {
+            background: var(--accent-gold);
+            color: var(--text-dark);
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 25px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .hero-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Container & Section Layout */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            color: var(--primary-purple);
+            border-left: 5px solid var(--primary-red);
+            padding-left: 12px;
+            margin-bottom: 25px;
+        }
+
+        /* Info & Alert Callouts */
+        .info-box {
+            background: #FFF0F2;
+            border-left: 5px solid var(--primary-red);
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+        }
+
+        .warning-box {
+            background: #FFFDEB;
+            border: 2px dashed #E67E22;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            color: #D35400;
+        }
+
+        /* Search & Filter System */
+        .filter-wrapper {
+            background: var(--primary-white);
+            border: 2px solid var(--primary-purple);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        [data-theme="dark"] .filter-wrapper {
+            background: #151522;
+            border-color: var(--accent-blue);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #E2E8F0;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .filter-tags {
+            margin-top: 10px;
+        }
+
+        .filter-btn {
+            background: #F1F2F6;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-purple);
+            color: white;
+        }
+
+        /* Cards Grid Layout */
+        .cards-grid {
+            display: block;
+        }
+
+        .journal-card {
+            background-color: var(--card-bg);
+            color: var(--card-text);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            position: relative;
+            border-top: 4px solid var(--primary-red);
+            transition: transform 0.2s;
+        }
+
+        .journal-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .badge-q {
+            background: var(--accent-gold);
+            color: var(--text-dark);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: 700;
+            position: absolute;
+            top: 25px;
+            right: 25px;
+        }
+
+        .journal-name {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            max-width: 80%;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .journal-meta-row {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .meta-label {
+            font-weight: bold;
+            color: var(--primary-red);
+        }
+        
+        [data-theme="dark"] .meta-label {
+            color: var(--primary-purple);
+        }
+
+        .apc-status {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+
+        .apc-free { background: #2ECC71; color: white; }
+        .apc-paid { background: #E74C3C; color: white; }
+
+        .btn-group {
+            margin-top: 20px;
+        }
+
+        .card-btn {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            margin-right: 10px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-visit {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .btn-sinta {
+            background: var(--primary-purple);
+            color: white;
+        }
+
+        .card-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Education Layout Table Mode */
+        .edu-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            color: black;
+        }
+
+        .edu-table th, .edu-table td {
+            border: 1px solid #DDD;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .edu-table th {
+            background-color: var(--primary-purple);
+            color: white;
+        }
+
+        /* Tips & List Styling */
+        .tips-list {
+            list-style-type: none;
+        }
+
+        .tips-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+        }
+
+        .tips-list li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            color: var(--primary-red);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: #1A1A24;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            border-top: 4px solid var(--primary-purple);
+            font-size: 14px;
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-red);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 45px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        /* Responsive Layout Grid Control */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .hero h2 { font-size: 18px; }
+            .nav-logo, .nav-links { display: block; text-align: center; width: 100%; }
+            .nav-links { margin-top: 15px; }
+            .nav-links a { margin: 0 8px; }
+            .journal-name { max-width: 100%; font-size: 18px; }
+            .badge-q { position: relative; top: 0; right: 0; display: inline-block; margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="beranda">
+        <div class="nav-container">
+            <div class="nav-logo">FSTT ISTN Q-KOLEKSI</div>
+            <div class="nav-links">
+                <a href="#beranda">Beranda</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#jurnal">Daftar Jurnal</a>
+                <a href="#edukasi">Edukasi APC</a>
+                <a href="#tips">Tips Submit</a>
+                <a href="#kontak">Kontak</a>
+                <button class="theme-toggle" onclick="toggleTheme()">🌓 Mode</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-badge">Hasil Karya PKL Siswa SMK Al-Muhtadin</div>
+        <h1>FSTT ISTN Q - KOLEKSI</h1>
+        <h2>“Edukasi Publikasi Ilmiah: Jurnal INTERNASIONAL, Scope, dan APC”</h2>
+        <div class="hero-meta">
+            <p><strong>Penyusun:</strong> Fakhri Husain (SMK AL-MUHTADIN)</p>
+            <p><strong>Lokasi:</strong> Laboratorium Komputer Si/TIF FSTT ISTN</p>
+            <p><strong>Dosen Pembimbing:</strong> Riadi Marta Dinata</p>
+        </div>
+        <br>
+        <a href="#jurnal" class="hero-btn">Lihat Daftar Jurnal Target</a>
+    </header>
+
+    <div class="container">
+
+        <!-- Section Tentang Program -->
+        <section id="tentang" style="margin-bottom: 50px;">
+            <h2 class="section-title">Tentang Program Pelatihan</h2>
+            <div class="info-box">
+                <p><strong>Tujuan Edukasi:</strong> Website ini dirancang khusus untuk memberikan pemahaman awal bagi mahasiswa, siswa Prakerin/PKL, dan segenap civitas akademika FSTT ISTN dalam mengenali proses seleksi jurnal ilmiah internasional bereputasi tinggi. Fokus utama platform ini adalah membantu pengguna memahami metode pemetaan bidang keilmuan (scope), penelusuran tautan resmi, serta estimasi biaya publikasi (Article Processing Charge).</p>
+                <p style="margin-top: 10px; font-style: italic; color: var(--primary-red);">*Pemberitahuan: Situs ini dikembangkan sebagai output proyek latihan pemrograman web frontend selama masa PKL siswa SMK di Laboratorium Komputer FSTT ISTN.</p>
+            </div>
+        </section>
+
+        <!-- Section Daftar Jurnal -->
+        <section id="jurnal">
+            <h2 class="section-title">Daftar Jurnal Target (Q1 / Q2 & Bereputasi)</h2>
+            <p style="margin-bottom: 20px;">Gunakan kolom pencarian dan filter di bawah ini untuk memfilter data jurnal secara real-time berdasarkan kata kunci atau rumpun bidang riset khusus.</p>
+
+            <!-- Filter Wrapper -->
+            <div class="filter-wrapper">
+                <input type="text" id="searchInput" class="search-input" placeholder="Ketik nama jurnal, scope, atau topik riset untuk mencari..." onkeyup="filterJurnal()">
+                
+                <div class="filter-tags">
+                    <strong>Filter Bidang:</strong>
+                    <button class="filter-btn active" onclick="filterCategory('all', this)">Semua Scope</button>
+                    <button class="filter-btn" onclick="filterCategory('grafika', this)">Grafika & Visual AI</button>
+                    <button class="filter-btn" onclick="filterCategory('medis', this)">Citra Medis & Biomedis</button>
+                    <button class="filter-btn" onclick="filterCategory('sipil', this)">Sipil, Infrastruktur & BIM</button>
+                    <button class="filter-btn" onclick="filterCategory('manufaktur', this)">Manufaktur & CAD/CAM</button>
+                    <button class="filter-btn" onclick="filterCategory('multidisiplin', this)">Optimasi & Algoritma</button>
+                </div>
+            </div>
+
+            <!-- Cards Container -->
+            <div class="cards-grid" id="journalCardsContainer">
+                
+                <!-- Jurnal 1 -->
+                <div class="journal-card" data-category="grafika">
+                    <span class="badge-q">Q1 Scopus</span>
+                    <div class="journal-name">1. ACM Transactions on Graphics</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Amerika Serikat / ACM</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> Bimonthly (6 kali setahun) + Edisi Khusus SIGGRAPH</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Grafika komputer (computer graphics), pemodelan 3D, animasi, rendering, interaksi manusia-komputer berbasis grafis, image synthesis, dan CAD/CAM terkait grafis.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> $1,800 (Sekitar Rp29.160.000) / <span class="apc-status apc-free">Gratis untuk skema Regular</span></div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Animasi 3D, Algoritma Rendering Real-time, Sintesis Citra Komputasional.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> Persaingan sangat ketat. Skema regular bebas biaya namun memiliki antrean review yang panjang.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="https://dl.acm.org/journal/tog" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+                <!-- Jurnal 2 -->
+                <div class="journal-card" data-category="grafika">
+                    <span class="badge-q">Scopus / ESCI</span>
+                    <div class="journal-name">2. Visual Intelligence</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Tiongkok / Jerman (Publisher: Springer / CSIG)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> Berkelanjutan (Continuous)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Integrasi pengolahan informasi visual dengan kecerdasan buatan (AI-powered vision), persepsi visual, pengenalan objek, interpretasi citra/grafis, dan pemahaman konten video.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> <span class="apc-status apc-free">GRATIS / Rp0</span> (Biaya APC saat ini sepenuhnya disubsidi oleh China Society of Image and Graphics).</div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Artificial Intelligence Vision, Object Recognition, Pengenalan Pola Video.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> Jurnal baru berkembang pesat. Pastikan mengecek status indeksasi terbaru secara berkala di database Scopus.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="https://link.springer.com/journal/44267" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+                <!-- Jurnal 3 -->
+                <div class="journal-card" data-category="medis">
+                    <span class="badge-q">Q1 Scopus</span>
+                    <div class="journal-name">3. Medical Image Analysis</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Belanda / Inggris (Publisher: Elsevier)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> Bimonthly (6 kali setahun)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Pemrosesan dan analisis citra medis/biologis (MRI, CT, ultrasound, fMRI), ekstraksi fitur medis, segmentasi citra anatomi, registrasi citra, serta intervensi medis berbantuan komputer.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> $3,900 (Sekitar Rp63.180.000) / <span class="apc-status apc-free">Gratis untuk skema Regular</span></div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Segmentasi Kanker Otak fMRI, Analisis Sinyal Ultrasound, Pengolahan Citra Medis Otomatis.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> Harus memiliki nilai kontribusi klinis kesehatan yang kuat selain dari aspek teknis komputasinya.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="https://www.sciencedirect.com/journal/medical-image-analysis" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+                <!-- Jurnal 4 -->
+                <div class="journal-card" data-category="grafika">
+                    <span class="badge-q">Q1 Scopus</span>
+                    <div class="journal-name">4. IEEE Transactions on Image Processing</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Amerika Serikat / IEEE</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> Bulanan (Monthly)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Teori, algoritma, dan arsitektur pengolahan citra (image processing), video, dan sinyal multidimensi. Meliputi restorasi, enkoding, enhancement, pengenalan pola visual, dan remote sensing.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> $2,495 (Sekitar Rp40.419.000) / <span class="apc-status apc-free">Gratis jika memilih regular maks 10 halaman</span></div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Restorasi Citra Kabur, Kompresi Video, Penginderaan Jauh (Remote Sensing).</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> Batasan jumlah halaman reguler sangat ketat. Kelebihan halaman dikenakan biaya charge per lembar yang signifikan.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="https://signalprocessingsociety.org/" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+                <!-- Jurnal 5 -->
+                <div class="journal-card" data-category="grafika">
+                    <span class="badge-q">Q1 Scopus</span>
+                    <div class="journal-name">5. Computational Visual Media</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Tiongkok (Publisher: Tsinghua University Press / Springer)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> Triwulanan (Quarterly)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Media visual berbasis komputasi, termasuk animasi komputer, grafika, pemrosesan video, geometri komputasional, rendering, visualisasi data, dan virtual reality.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> <span class="apc-status apc-free">GRATIS / Rp0</span> (Biaya publikasi Open Access disubsidi penuh oleh universitas).</div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Geometri Komputasional, Visualisasi Data Masif, Media Virtual Rekayasa.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> Walaupun gratis, standar review kelayakan naskah setara dengan standar tinggi penerbit kelas atas dunia.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="http://cg.cs.tsinghua.edu.cn/cvmj/" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+                <!-- Jurnal 6 -->
+                <div class="journal-card" data-category="medis">
+                    <span class="badge-q">Scopus / DOAJ</span>
+                    <div class="journal-name">6. Meta-Radiology</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Tiongkok / Belanda (Publisher: KeAi / Elsevier)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> Triwulanan (Quarterly)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Aplikasi AI, machine learning, dan big data dalam radiologi; interdisipliner radiologi dengan pencitraan medis, kedokteran nuklir, dan smart healthcare.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> <span class="apc-status apc-free">GRATIS / Rp0</span> (Selama masa promosi jurnal baru umumnya ditanggung asosiasi).</div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Pembelajaran Mesin Diagnosis Paru, Big Data Radiologi, Smart Healthcare Apps.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> Pastikan masa promo bebas biaya masih berlaku saat naskah Anda dinyatakan diterima (accepted).</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="https://www.keaipublishing.com/en/journals/meta-radiology/" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+                <!-- Jurnal 7 -->
+                <div class="journal-card" data-category="sipil">
+                    <span class="badge-q">Q1 Scopus</span>
+                    <div class="journal-name">7. Computer-Aided Civil and Infrastructure Engineering</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Amerika Serikat / Jerman (Publisher: Wiley)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> 9-12 kali setahun</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Komputasi tingkat lanjut dalam teknik sipil dan infrastruktur. Fokus pada AI, bridge engineering, sistem transportasi, struktur, smart cities, dan pemeliharaan infrastruktur berbasis komputer.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> $4,020 (Sekitar Rp65.124.000) / <span class="apc-status apc-free">Gratis untuk skema Regular</span></div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Monitoring Jembatan Berbasis Sensor AI, Pemodelan Sistem Transportasi Cerdas, Smart City.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> Merupakan salah satu jurnal dengan dampak faktor tertinggi di bidang teknik sipil komputasi. Rekam jejak riset mendalam diwajibkan.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="https://onlinelibrary.wiley.com/" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+                <!-- Jurnal 8 -->
+                <div class="journal-card" data-category="sipil">
+                    <span class="badge-q">Q1 Scopus</span>
+                    <div class="journal-name">8. Developments in the Built Environment</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Belanda (Publisher: Elsevier)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> Berkelanjutan / Edisi volume cepat</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Inovasi teknik sipil dan lingkungan binaan; material bangunan berkelanjutan, efisiensi energi gedung, konstruksi digital, BIM (Building Information Modeling), dan arsitektur hijau.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> $2,180 (Sekitar Rp35.316.000) / <span class="apc-status apc-paid">Fully Open Access (Wajib Bayar)</span></div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Implementasi BIM Manajemen Konstruksi, Audit Energi Gedung Hijau, Material Beton Eko-Efisiensi.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> Jurnal ini tidak menyediakan opsi gratis. Siapkan dana hibah penelitian sebelum memproses naskah di sini.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="https://www.sciencedirect.com/journal/developments-in-the-built-environment" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+                <!-- Jurnal 9 -->
+                <div class="journal-card" data-category="manufaktur">
+                    <span class="badge-q">Q1 Scopus</span>
+                    <div class="journal-name">9. Virtual and Physical Prototyping</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Inggris (Publisher: Taylor & Francis)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> Berkelanjutan (Fully Open Access)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Additive manufacturing (Cetak 3D), rapid prototyping, desain manufaktur digital, CAD/CAM canggih, bio-prototyping, dan integrasi material pintar dalam pembuatan fisik/virtual.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> $3,105 (Sekitar Rp50.301.000) / <span class="apc-status apc-paid">Wajib Bayar</span></div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Cetak 3D Komponen Metal, Optimasi Lintasan Alat CAM, Bio-Printing Jaringan Tiruan.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> Mengusung format open access penuh. Pengajuan keringanan biaya (waiver) hanya berlaku untuk negara klasifikasi ekonomi rendah.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="https://www.tandfonline.com/journals/nvpp20" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+                <!-- Jurnal 10 -->
+                <div class="journal-card" data-category="multidisiplin">
+                    <span class="badge-q">Q1 Scopus</span>
+                    <div class="journal-name">10. Journal of Cheminformatics</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Inggris / Jerman (Publisher: Springer Nature)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> Berkelanjutan (Fully Open Access)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Kimia komputasional (cheminformatics), pemodelan molekul berbasis komputer, penambangan data kimia (chemical data mining), desain obat berbasis komputer (computer-aided drug design).</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> $2,890 (Sekitar Rp46.818.000) / <span class="apc-status apc-paid">Wajib Bayar</span></div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Penambangan Data Toksisitas Senyawa Kimia, Desain Struktur Obat Kanker Otomatis.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> Diperlukan dasar pengujian algoritma bioinformatika/kimia informatika yang tersertifikasi validitasnya.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="https://link.springer.com/journal/13321" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+                <!-- Jurnal 11 -->
+                <div class="journal-card" data-category="medis">
+                    <span class="badge-q">Q1 Scopus</span>
+                    <div class="journal-name">11. Computerized Medical Imaging and Graphics</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Belanda (Publisher: Elsevier)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> 8 kali setahun</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Pengembangan visualisasi data medis, rekonstruksi citra digital 3D/4D, radiomik (radiomics), grafik medis interaktif, dan penerapan visual komputer pada data klinis pasien.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> $3,260 (Sekitar Rp52.812.000) / <span class="apc-status apc-free">Gratis untuk skema Regular</span></div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Rekonstruksi Citra CT-Scan 3 Dimensi, Analisis Radiomik Tumor Organ.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> Fokus kuat diletakkan pada kontribusi inovasi sistem grafis visualisasi data klinis nyata.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="https://www.sciencedirect.com/journal/computerized-medical-imaging-and-graphics" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+                <!-- Jurnal 12 -->
+                <div class="journal-card" data-category="manufaktur">
+                    <span class="badge-q">Q1 Scopus</span>
+                    <div class="journal-name">12. Visual Computing for Industry, Biomedicine, and Art</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Tiongkok / Jerman (Publisher: Springer / State Key Lab of CAD&CG)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> Berkelanjutan</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Komputasi visual lintas disiplin: visualisasi industri (manufaktur, CAD), biomedis (pencitraan medis), hingga seni digital (restorasi budaya digital, seni berbasis AI).</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> <span class="apc-status apc-free">GRATIS / Rp0</span> (Saat ini didanai penuh oleh institusi penyelenggara).</div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Restorasi Candi Digital Interaktif, Visualisasi Lini Perakitan Manufaktur, Seni AI Generatif.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> Cermati batasan lingkup penggabungan unsur seni digital agar tidak keluar dari aspek komputasi intinya.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="https://link.springer.com/journal/42492" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+                <!-- Jurnal 13 -->
+                <div class="journal-card" data-category="manufaktur">
+                    <span class="badge-q">Q1 Scopus</span>
+                    <div class="journal-name">13. Journal of Computational Design and Engineering</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Inggris (Publisher: Oxford University Press)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> Bimonthly (6 kali setahun)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Desain dan rekayasa berbantuan komputer (CAD/CAM/CAE), pemodelan geometris, optimasi desain struktural, rekayasa produk digital, dan siklus hidup produk (product lifecycle).</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> $2,100 (Sekitar Rp34.020.000) / <span class="apc-status apc-paid">Jurnal ini Fully Open Access</span></div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Desain Komponen Otomotif Berbantuan Komputer, Analisis Umur Kelelahan Produk Digital.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> APC tidak dapat ditiadakan kecuali ada kesepakatan konsorsium institusi perpustakaan kampus nasional.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="https://academic.oup.com/jcde" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+                <!-- Jurnal 14 -->
+                <div class="journal-card" data-category="multidisiplin">
+                    <span class="badge-q">Q1 Scopus</span>
+                    <div class="journal-name">14. Structural and Multidisciplinary Optimization</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Jerman (Publisher: Springer)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> Bulanan (Monthly)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Optimasi struktur mekanik, sipil, dirgantara; optimasi topologi, metode numerik, desain berbasis algoritma komputer, dan optimasi multidisiplin (MDO).</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> $3,290 (Sekitar Rp53.298.000) / <span class="apc-status apc-free">Gratis untuk skema Regular</span></div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Optimasi Topologi Sayap Pesawat, Metode Numerik Struktur Jembatan Gantung.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> Pembahasan matematika/algoritma optimasi wajib diuji secara mendalam dan dibuktikan konvergensinya.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="https://link.springer.com/journal/158" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+                <!-- Jurnal 15 -->
+                <div class="journal-card" data-category="grafika">
+                    <span class="badge-q">Q1 Scopus</span>
+                    <div class="journal-name">15. Virtual Reality</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Inggris / Jerman (Publisher: Springer)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> 5-6 kali setahun</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Teknologi VR (Virtual Reality), AR (Augmented Reality), MR (Mixed Reality). Fokus pada sistem tracking, interaksi pengguna, simulasi dunia virtual, dan psikologi presensi digital.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> $3,190 (Sekitar Rp51.678.000) / <span class="apc-status apc-free">Gratis untuk skema Regular</span></div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Sistem Tracking Gerakan AR, Simulasi Bedah Virtual Interaktif, Game Engine VR.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> Harus melampirkan hasil pengujian user experience (UX) dari sistem simulasi augmented/virtual reality yang dibuat.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="https://link.springer.com/journal/10055" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+                <!-- Jurnal 16 -->
+                <div class="journal-card" data-category="grafika">
+                    <span class="badge-q">Q1 Scopus</span>
+                    <div class="journal-name">16. IEEE Transactions on Visualization and Computer Graphics</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Amerika Serikat / IEEE Computer Society</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> Bulanan (Monthly)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Visualisasi ilmiah (scientific visualization), visualisasi informasi, analisis visual, teknik grafika komputer interaktif, serta implementasi VR/AR pada visualisasi data masif.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> $2,495 (Sekitar Rp40.419.000) / <span class="apc-status apc-free">Gratis untuk skema Regular</span></div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Visualisasi Aliran Fluida Ilmiah, Analisis Visual Interaktif Big Data Kesehatan.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> Standar review kualitas matematis algoritma visual dan kebaruan teoritis berada di level tertinggi.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="https://www.computer.org/csdl/journal/tg" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+                <!-- Jurnal 17 -->
+                <div class="journal-card" data-category="grafika">
+                    <span class="badge-q">Q1 Scopus</span>
+                    <div class="journal-name">17. Computer Graphics Forum</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Inggris / Eurographics (Publisher: Wiley)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> 8 kali setahun (termasuk prosiding Eurographics)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Riset grafika komputer terdepan: rendering real-time, pemodelan geometri, animasi fisik, teknik pencahayaan (global illumination), serta visualisasi interaktif.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> $3,650 (Sekitar Rp59.130.000) / <span class="apc-status apc-free">Gratis untuk skema Regular</span></div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Global Illumination Rendering, Simulasi Fisik Kain / Fluida Game, Pemodelan Poligon 3D.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> Pastikan kesesuaian template penulisan Eurographics yang sangat spesifik sebelum melakukan pengunggahan naskah.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="https://onlinelibrary.wiley.com/journal/1467865" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+                <!-- Jurnal 18 -->
+                <div class="journal-card" data-category="multidisiplin">
+                    <span class="badge-q">Q1/Q2 Scopus</span>
+                    <div class="journal-name">18. Random Structures and Algorithms</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Amerika Serikat / Wiley</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> 8 kali setahun</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Matematika diskrit dan ilmu komputer teoretis; algoritma acak (randomized algorithms), struktur diskrit acak (graf acak), teori probabilitas dalam komputasi, dan analisis kompleksitas.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> $3,250 (Sekitar Rp52.650.000) / <span class="apc-status apc-free">Gratis untuk skema Regular</span></div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Desain Algoritma Acak, Analisis Kompleksitas Teoretis, Pemodelan Graf Acak.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> Dominan berisi pembuktian teorema matematika murni. Kurang cocok untuk paper yang hanya bersifat aplikasi software praktis.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="https://onlinelibrary.wiley.com/journal/10982418" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+                <!-- Jurnal 19 -->
+                <div class="journal-card" data-category="manufaktur">
+                    <span class="badge-q">Q1 Scopus</span>
+                    <div class="journal-name">19. IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (TCAD)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Amerika Serikat / IEEE</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> Bulanan (Monthly)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Desain berbantuan komputer (CAD) khusus untuk sirkuit terintegrasi (IC) dan sistem mikroelektronika. Meliputi sintesis logis, pengujian sirkuit, tata letak fisik (physical layout), dan simulasi arsitektur chip.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> $2,495 (Sekitar Rp40.419.000) / <span class="apc-status apc-free">Gratis untuk skema Regular</span></div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Otomasi Tata Letak Fisik IC Chip, Sintesis Logis Sirkuit Komputer, Simulasi Arsitektur VLSI.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> Skope sangat terfokus pada arsitektur sirkuit elektrik mikro digital, pastikan tidak mengirim paper hardware umum.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="https://ieeexplore.ieee.org/" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+                <!-- Jurnal 20 -->
+                <div class="journal-card" data-category="manufaktur">
+                    <span class="badge-q">Q1 Scopus</span>
+                    <div class="journal-name">20. CAD Computer-Aided Design</div>
+                    <div class="journal-meta-row"><span class="meta-label">Negara / Publisher:</span> Inggris / Belanda (Publisher: Elsevier)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Waktu Terbit:</span> Bulanan (Monthly)</div>
+                    <div class="journal-meta-row"><span class="meta-label">Scope Utama:</span> Teori dan aplikasi pemodelan geometris, teknik CAD matematika, perumusan bentuk digital (solid modeling), optimasi desain produk, serta integrasi CAD dengan manufaktur (CAM/CIM).</div>
+                    <div class="journal-meta-row"><span class="meta-label">Informasi APC:</span> $3,430 (Sekitar Rp55.566.000) / <span class="apc-status apc-free">Gratis untuk skema Regular</span></div>
+                    <div class="journal-meta-row"><span class="meta-label">Cocok Topik Riset:</span> Pemodelan Matematika Geometris Solid, Integrasi Sistem Rekayasa CAD/CAM Industri.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Catatan Kehati-hatian:</span> APC tidak ditemukan secara eksplisit pada beberapa sumber pihak ketiga, namun opsi non-open access (regular) dikonfirmasi gratis.</div>
+                    <div class="journal-meta-row"><span class="meta-label">Terakhir perlu diverifikasi:</span> Periksa kembali sebelum submit.</div>
+                    <div class="btn-group">
+                        <a href="https://www.sciencedirect.com/journal/computer-aided-design" target="_blank" class="card-btn btn-visit">Kunjungi Jurnal Resmi</a>
+                        <a href="https://sinta.kemdikbud.go.id/" target="_blank" class="card-btn btn-sinta">Cek Portal Akreditasi</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section Edukasi APC -->
+        <section id="edukasi" style="margin-top: 50px;">
+            <h2 class="section-title">Edukasi Akademik Publikasi Internasional</h2>
+            
+            <h3>1. Apa itu Kuartil Jurnal (Q1, Q2, Q3, Q4)?</h3>
+            <p>Sistem peringkat internasional seperti Scopus membagi jurnal berdasarkan klaster performa dampak sitasi. Q1 (Kuartil 1) mewakili 25% jurnal teratas dengan dampak tertinggi, diikuti oleh Q2, Q3, dan Q4.</p>
+
+            <h3 style="margin-top: 20px;">2. Apa itu Scope Jurnal?</h3>
+            <p>Scope (Ruang Lingkup) adalah batasan topik ilmiah spesifik yang bersedia diproses dan diterbitkan oleh dewan redaksi jurnal. Mengirim naskah di luar scope akan memicu penolakan langsung (desk rejection).</p>
+
+            <h3 style="margin-top: 20px;">3. Memahami Jenis-Jenis Biaya Publikasi (APC)</h3>
+            <p>Article Processing Charge adalah nominal finansial untuk membiayai operasional penelaahan sejawat hingga penerbitan digital naskah terbitan terbuka.</p>
+            
+            <table class="edu-table">
+                <thead>
+                    <tr>
+                        <th>Jenis Skema Biaya</th>
+                        <th>Penjelasan Mekanisme Kerja</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Gratis / Subsidized</strong></td>
+                        <td>Sepenuhnya gratis karena didanai oleh universitas pembina atau lembaga asosiasi riset negara terkait.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Berbayar (Gold Open Access)</strong></td>
+                        <td>Penulis diwajibkan membayar biaya pemrosesan penuh agar artikel dapat diunduh bebas oleh publik internasional.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Waiver Policy</strong></td>
+                        <td>Kebijakan diskon atau pemotongan biaya bagi penulis dengan keterbatasan dana dari wilayah negara berkembang.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tidak Dicantumkan Eksplisit</strong></td>
+                        <td>Penulis wajib menjalin korespondensi e-mail langsung dengan editor pelaksana guna menanyakan kepastian skema biaya.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Section Tips Submit Artikel -->
+        <section id="tips" style="margin-top: 50px;">
+            <h2 class="section-title">Panduan Alur Persiapan & Submit Artikel</h2>
+            <ul class="tips-list">
+                <li><strong>Kesesuaian Scope:</strong> Pastikan gagasan inti naskah selaras dengan fokus utama ruang lingkup jurnal target.</li>
+                <li><strong>Kepatuhan Template:</strong> Wajib menyesuaikan tata letak paragraf, gaya sitasi (IEEE/Harvard), dan batasan maksimal halaman jurnal resmi.</li>
+                <li><strong>Cek Frekuensi Terbitan:</strong> Ketahui apakah jurnal terbit Bulanan, Bimonthly, Triwulanan atau Berkelanjutan guna memprediksi antrean.</li>
+                <li><strong>Verifikasi Biaya Mandiri:</strong> Periksa rubrik finansial atau APC langsung melalui situs web resmi domain penerbit jurnal bersangkutan.</li>
+                <li><strong>Hindari Jurnal Predator:</strong> Selalu silang data keaslian domain agar terhindar dari website kloningan (hijacked journals).</li>
+                <li><strong>Larangan Etis Ganda:</strong> Dilarang keras mengirimkan satu artikel yang sama ke beberapa tempat penerbitan secara simultan/bersamaan!</li>
+            </ul>
+
+            <!-- Peringatan Akademik Box -->
+            <div class="warning-box">
+                <strong>Peringatan Akademik Utama:</strong> Informasi tarif APC, cakupan scope riset, dan status akreditasi indeksasi internasional dapat mengalami pembaruan sewaktu-waktu tanpa pemberitahuan tertulis sebelumnya. Aplikasi web satu halaman ini murni bertindak sebagai <strong>media edukasi simulasi pembelajaran akademik awal</strong>, bukan merupakan dokumen rujukan legalitas mutlak ataupun jaminan keputusan kelayakan terbit naskah. Penulis wajib memverifikasi ulang semua data secara komprehensif melalui laman resmi portal masing-masing penerbit jurnal sebelum memproses submisi.
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer Section -->
+    <footer id="kontak">
+        <p>© 2026 FSTT ISTN SCIENCE — Karya Proyek PKL di Laboratorium Komputer FSTT ISTN.</p>
+        <p>Dikembangkan oleh: <strong>Fakhri Husain</strong> (Siswa Magang SMK Al-Muhtadin) di bawah Bimbingan: <strong>Riadi Marta Dinata</strong></p>
+    </footer>
+
+    <!-- Back to top -->
+    <a href="#beranda" class="back-to-top">▲</a>
+
+    <!-- Frontend Scripting Logic -->
+    <script>
+        // Light & Dark Mode Toggle Logic
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        }
+
+        // Live Real-Time Search and Category Filtering Logic
+        function filterJurnal() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.getElementsByClassName('journal-card');
+            
+            for (let i = 0; i < cards.length; i++) {
+                const cardText = cards[i].innerText.toLowerCase();
+                if (cardText.includes(input)) {
+                    cards[i].style.display = "block";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+
+        function filterCategory(category, buttonEl) {
+            // Update Active Style Button Filter
+            const buttons = document.getElementsByClassName('filter-btn');
+            for(let i=0; i<buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+            buttonEl.classList.add('active');
+
+            const cards = document.getElementsByClassName('journal-card');
+            for (let i = 0; i < cards.length; i++) {
+                const cardCat = cards[i].getAttribute('data-category');
+                if (category === 'all' || cardCat === category) {
+                    cards[i].style.display = "block";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
